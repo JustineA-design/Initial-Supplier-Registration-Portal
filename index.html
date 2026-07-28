@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dizon Farms Supplier Registration</title>
+    <p class="subtitle">
+    Supplier Accreditation & Vendor Registration Portal
+   </p>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+    <div class="container">
+
+        <div class="progress-container">
+
+    <div class="step-group">
+    <div class="step active" id="step1">1</div>
+    <span>Welcome</span>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="step-group">
+    <div class="step" id="step2">2</div>
+    <span>Assessment</span>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="step-group">
+    <div class="step" id="step3">3</div>
+    <span>Supplier Info</span>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="step-group">
+    <div class="step" id="step4">4</div>
+    <span>Documents</span>
+    </div>
+
+    </div>
+
+
+        <!-- Welcome Page -->
+        <div id="welcomePage" class="card">
+
+            <img src="assets\DFLogo-HiRes.png">
+
+            <h1>Welcome to Dizon Farms Supplier Registration</h1>
+
+            <p>
+                Thank you for your interest in becoming an accredited supplier
+                of Dizon Farms.
+            </p>
+
+            <p>
+                This portal will guide you through the supplier accreditation
+                process and allow you to submit the required business
+                information and supporting documents.
+            </p>
+
+            <div class="notice">
+
+                <h3>Please prepare the following documents:</h3>
+
+                <ul>
+                    <li>DTI / SEC Registration</li>
+                    <li>BIR Form 2303</li>
+                    <li>Business Permit</li>
+                    <li>Government-issued ID</li>
+                    <li>Certifications (if applicable)</li>
+                </ul>
+
+            </div>
+
+            <button id="proceedBtn">
+                Proceed
+            </button>
+
+        </div>
+
+        <!-- Questionnaire Page -->
+        <div id="questionnairePage" class="card hidden">
+
+            <h1>Supplier Assessment</h1>
+
+            <!-- Question 1 -->
+            <div class="form-section">
+
+                <label>
+                    May sarili ka bang farm?
+                </label>
+
+                <div class="radio-group">
+
+                    <label>
+                        <input type="radio"
+                               name="farm"
+                               value="yes">
+                        Yes
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="farm"
+                               value="no">
+                        No
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- Farm Questions -->
+            <div id="farmSection" class="hidden">
+
+                <div class="form-section">
+
+                    <label>
+                        Gaano kalaki ang iyong farm (hectares)?
+                    </label>
+                    <input type="number"
+                           id="farmSize"
+                           placeholder="Farm Size in Hectares">
+
+                </div>
+
+                <div class="form-section">
+
+                    <label>
+                        Gaano kadaming trabahador ang meron ka?
+                    </label>
+                    <input type="number"
+                           id="workers"
+                           placeholder="Number of Workers">
+
+                </div>
+
+                <div class="form-section">
+
+                    <label>
+                        Nag-aangkat ka rin ba mula sa ibang farmer?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input type="radio"
+                                   name="otherFarmers"
+                                   value="yes">
+                            Yes
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="otherFarmers"
+                                   value="no">
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- No Farm Section -->
+            <div id="nonFarmSection" class="hidden">
+
+                <div class="form-section">
+
+                    <label>
+                        Nag-aangkat ka ba mula sa ibang farmer?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+                            <input type="radio"
+                                   name="nonFarmTrader"
+                                   value="yes">
+                            Yes
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   name="nonFarmTrader"
+                                   value="no">
+                            No
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Business Questions -->
+            <div id="businessSection" class="hidden">
+
+                <div class="form-section">
+
+                    <label>
+                        Ilang taon nang nag-ooperate ang negosyo?
+                    </label>
+
+                    <input type="number"
+                           id="yearsBusiness"
+                           placeholder="Years in Business">
+
+                </div>
+
+                <div class="form-section">
+
+                   <label>
+                    Gaano kadalas ang iyong transaction sa kalakalan?
+                    </label>
+
+                    <select id="monthlyVolume">
+                    <option value="">Select Frequency</option>
+                    <option>Daily</option>
+                    <option>Weekly</option>
+                    <option>Every 2 Weeks</option>
+                    <option>Monthly</option>
+                    <option>Seasonal</option>
+                    <option>As Needed</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- Next Button -->
+            <div class="button-group">
+
+                <button id="nextBtn">
+                    Next
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Supplier Information Form -->
+<!-- Supplier Information Form -->
+<div id="supplierInfoPage" class="card hidden">
+
+    <h1>Supplier Information Sheet</h1>
+
+    <!-- General Information -->
+    <div class="form-section">
+
+        <h2>General Information</h2>
+
+        <label>Business Name *</label>
+        <input type="text" id="businessName">
+
+        <label>Trade Name</label>
+        <input type="text" id="tradeName">
+
+        <label>Supplier Type</label>
+        <input type="text"
+            id="supplierType">
+
+        <label>Item Type *</label>
+        <input type="text" id="itemType">
+
+        <label>Registered Address *</label>
+        <textarea id="registeredAddress"></textarea>
+
+        <label>Warehouse Address</label>
+        <textarea id="warehouseAddress"></textarea>
+
+        <label>Telephone Number</label>
+        <input type="number" id="telephone">
+
+        <label>Tax Identification Number (TIN)</label>
+        <input type="number" id="tinNumber">
+
+        <label>Company President / CEO *</label>
+        <input type="text" id="owner">
+
+    </div>
+
+    <!-- Certifications -->
+    <div class="form-section">
+
+        <h2>Certifications</h2>
+
+        <div class="checkbox-group">
+
+            <label><input type="checkbox" id="cgmp"> cGMP</label>
+            <label><input type="checkbox" id="haccp"> HACCP</label>
+            <label><input type="checkbox" id="iso"> ISO</label>
+            <label><input type="checkbox" id="fssc"> FSSC</label>
+            <label><input type="checkbox" id="gap"> GAP</label>
+            <label><input type="checkbox" id="othersCert"> Others</label>
+
+        </div>
+
+    </div>
+
+    <!-- Contact Details -->
+    <div class="form-section">
+
+        <h2>Contact Details</h2>
+
+        <label>Name *</label>
+        <input type="text" id="contactName">
+
+        <label>Position *</label>
+        <input type="text" id="contactPosition">
+
+        <label>Contact Number *</label>
+        <input type="number" id="contactNumber">
+
+        <label>Email Address *</label>
+        <input type="email" id="contactEmail">
+
+    </div>
+
+    <!-- Payment Information -->
+    <div class="form-section">
+
+        <h2>Payment Information</h2>
+
+        <label>Payment Terms</label>
+        <input type="text" id="paymentTerms">
+
+        <label>Credit Limit</label>
+        <input type="text" id="creditLimit">
+
+        <label>Bank Name</label>
+        <input type="text" id="bankName">
+
+        <label>Account Number</label>
+        <input type="number" id="accountNumber">
+
+        <label>Account Name</label>
+        <input type="text" id="accountName">
+
+    </div>
+
+    <div class="button-group">
+
+        <button id="backBtn">
+            Back
+        </button>
+
+        <button id="uploadBtn">
+            Next
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Upload Page -->
+<div id="uploadPage" class="card hidden">
+
+    <h1>Requirements Upload</h1>
+
+    <div class="form-section">
+
+        <h2>Requirements</h2>
+
+        <label>
+            Certificate of Registration (DTI / SEC)
+        </label>
+        <input type="file"
+               id="dtiSec"
+               accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+        <label>
+            BIR Form 2303
+        </label>
+        <input type="file"
+               id="bir2303"
+               accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+        <label>
+            Company Profile
+        </label>
+        <input type="file"
+               id="companyProfile"
+               accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+        <label>
+            Sample Official Receipt / Sales Invoice
+        </label>
+        <input type="file"
+               id="salesInvoice"
+               accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+        <label>
+            Government Issued ID (For Farmers)
+        </label>
+        <input type="file"
+               id="govId"
+               accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+        <label>
+            Certificate of Tax Exemption (If Applicable)
+        </label>
+        <input type="file"
+               id="taxExemption"
+               accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+        <label>
+            Economic Zone Registration (If Applicable)
+        </label>
+        <input type="file"
+               id="ecoZone"
+               accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+        <label>
+            Certification Copy
+            (cGMP / HACCP / ISO / GAP / FSSC)
+        </label>
+        <input type="file"
+               id="certificationCopy"
+               accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+        <label>
+            Other Supporting Documents
+        </label>
+        <input type="file"
+               id="otherDocuments"
+               multiple
+               accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+    </div>
+
+    <div class="button-group">
+
+        <button id="uploadBackBtn">
+            Back
+        </button>
+
+        <button id="submitBtn">
+            Submit
+        </button>
+
+    </div>
+
+</div>
+
+<div id="confirmModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <h2>Confirm Submission</h2>
+
+        <p>
+            Please confirm that all information and documents
+            provided are true and correct.
+        </p>
+
+        <div class="button-group">
+
+            <button id="cancelSubmitBtn">
+                Cancel
+            </button>
+
+            <button id="confirmSubmitBtn">
+                Submit
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="successModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <h2>✅ Registration Submitted</h2>
+
+        <p>
+            Thank you for completing your Supplier Registration.
+        </p>
+
+        <p>
+            Your application has been successfully submitted.
+        </p>
+
+        <div class="button-group">
+
+            <button id="newResponseBtn">
+                Submit Another Response
+            </button>
+
+            <button id="closeSuccessBtn">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <script src="script.js"></script>
+
+
+</body>
+</html>
