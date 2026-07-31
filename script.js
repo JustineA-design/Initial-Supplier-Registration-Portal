@@ -392,6 +392,69 @@ function determineSupplierType() {
     return "Unclassified";
 
 }
+
+// ============================
+// NUMBER FORMAT 
+// ============================
+
+document.querySelectorAll(
+    "#telephone, #tinNumber, #contactNumber, #accountNumber"
+).forEach(field => {
+
+    field.addEventListener("input", () => {
+
+        field.value = field.value.replace(/\D/g, "");
+
+    });
+
+});
+
+// ============================
+// FILE PREVIEW
+// ============================
+
+[
+    "dtiSec",
+    "bir2303",
+    "companyProfile",
+    "salesInvoice",
+    "govId",
+    "taxExemption",
+    "ecoZone",
+    "certificationCopy",
+    "otherDocuments"
+].forEach(id => {
+
+    const input =
+        document.getElementById(id);
+
+    if (!input) return;
+
+    input.addEventListener("change", function () {
+
+        const preview =
+            document.getElementById(id + "Preview");
+
+        if (!preview) return;
+
+        preview.innerHTML = "";
+
+        for (const file of this.files) {
+
+            const item =
+                document.createElement("div");
+
+            item.textContent =
+                "✓ " + file.name;
+
+            preview.appendChild(item);
+
+        }
+
+    });
+
+});
+
 // ============================
 // MODAL: 
 // ============================
@@ -413,6 +476,7 @@ const newResponseBtn =
 const closeSuccessBtn =
     document.getElementById("closeSuccessBtn");
 
+
 // ============================
 // MODAL EVENTS
 // ============================
@@ -425,11 +489,189 @@ cancelSubmitBtn.addEventListener("click", () => {
 });
 
 // Confirm Submission
+
+// Confirm Submission
+
 confirmSubmitBtn.addEventListener("click", () => {
 
     confirmModal.classList.add("hidden");
 
-    successModal.classList.remove("hidden");
+    const formData = new FormData();
+
+    // FORM FIELDS
+
+    formData.append("businessName",
+        document.getElementById("businessName").value);
+
+    formData.append("tradeName",
+        document.getElementById("tradeName").value);
+
+    formData.append("supplierType",
+        document.getElementById("supplierType").value);
+
+    formData.append("itemType",
+        document.getElementById("itemType").value);
+
+    formData.append("registeredAddress",
+        document.getElementById("registeredAddress").value);
+
+    formData.append("warehouseAddress",
+        document.getElementById("warehouseAddress").value);
+
+    formData.append("telephone",
+        document.getElementById("telephone").value);
+
+    formData.append("tinNumber",
+        document.getElementById("tinNumber").value);
+
+    formData.append("owner",
+        document.getElementById("owner").value);
+
+    formData.append("contactName",
+        document.getElementById("contactName").value);
+
+    formData.append("contactPosition",
+        document.getElementById("contactPosition").value);
+
+    formData.append("contactNumber",
+        document.getElementById("contactNumber").value);
+
+    formData.append("contactEmail",
+        document.getElementById("contactEmail").value);
+
+    formData.append("paymentTerms",
+        document.getElementById("paymentTerms").value);
+
+    formData.append("creditLimit",
+        document.getElementById("creditLimit").value);
+
+    formData.append("bankName",
+        document.getElementById("bankName").value);
+
+    formData.append("accountNumber",
+        document.getElementById("accountNumber").value);
+
+    formData.append("accountName",
+        document.getElementById("accountName").value);
+
+    const certifications = [];
+
+if (document.getElementById("cgmp").checked) {
+    certifications.push("cGMP");
+}
+
+if (document.getElementById("haccp").checked) {
+    certifications.push("HACCP");
+}
+
+if (document.getElementById("iso").checked) {
+    certifications.push("ISO");
+}
+
+if (document.getElementById("fssc").checked) {
+    certifications.push("FSSC");
+}
+
+if (document.getElementById("gap").checked) {
+    certifications.push("GAP");
+}
+
+if (document.getElementById("othersCert").checked) {
+    certifications.push("Others");
+}
+
+formData.append(
+    "certifications",
+    certifications.join(", ")
+);
+
+    // FILES
+
+    if (document.getElementById("dtiSec").files.length > 0) {
+        formData.append("dtiSec",
+            document.getElementById("dtiSec").files[0]);
+    }
+
+    if (document.getElementById("bir2303").files.length > 0) {
+        formData.append("bir2303",
+            document.getElementById("bir2303").files[0]);
+    }
+
+    if (document.getElementById("companyProfile").files.length > 0) {
+        formData.append("companyProfile",
+            document.getElementById("companyProfile").files[0]);
+    }
+
+    if (document.getElementById("salesInvoice").files.length > 0) {
+        formData.append("salesInvoice",
+            document.getElementById("salesInvoice").files[0]);
+    }
+
+    if (document.getElementById("govId").files.length > 0) {
+        formData.append("govId",
+            document.getElementById("govId").files[0]);
+    }
+
+    if (document.getElementById("taxExemption").files.length > 0) {
+        formData.append("taxExemption",
+            document.getElementById("taxExemption").files[0]);
+    }
+
+    if (document.getElementById("ecoZone").files.length > 0) {
+        formData.append("ecoZone",
+            document.getElementById("ecoZone").files[0]);
+    }
+
+    if (document.getElementById("certificationCopy").files.length > 0) {
+        formData.append("certificationCopy",
+            document.getElementById("certificationCopy").files[0]);
+    }
+    if (document.getElementById("otherDocuments").files.length > 0) {
+
+    const otherFiles =
+        document.getElementById("otherDocuments").files;
+
+    for (let i = 0; i < otherFiles.length; i++) {
+
+        formData.append(
+            "otherDocuments",
+            otherFiles[i]
+        );
+
+    }
+
+}
+    console.log(
+    "Trade Name:",
+    document.getElementById("tradeName").value
+);
+
+console.log(
+    "Item Type:",
+    document.getElementById("itemType").value
+);
+    fetch("https://default0b363484ddc34839bfd283d88e4707.77.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/1aa1ad5f47d848919557f62179dd2e58/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=D_rKWZSpc6lN9HQQbc-VwFZCAj5VrkK146Vz0GrjdtA", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Submission failed");
+        }
+
+        successModal.classList.remove("hidden");
+
+    })
+    .catch(error => {
+
+        console.error(error);
+
+        alert(
+            "Unable to submit registration. Please try again."
+        );
+
+    });
 
 });
 
@@ -454,3 +696,4 @@ closeSuccessBtn.addEventListener("click", () => {
     `;
 
 });
+

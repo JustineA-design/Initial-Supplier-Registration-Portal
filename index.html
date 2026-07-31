@@ -5,9 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dizon Farms Supplier Registration</title>
-    <p class="subtitle">
-    Supplier Accreditation & Vendor Registration Portal
-   </p>
+   
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -15,6 +13,9 @@
 
 
     <div class="container">
+         <p class="subtitle">    
+            Supplier Accreditation & Vendor Registration Portal
+         </p>
 
         <div class="progress-container">
 
@@ -278,10 +279,9 @@
         <textarea id="warehouseAddress"></textarea>
 
         <label>Telephone Number</label>
-        <input type="number" id="telephone">
-
+        <input type="text" id="telephone" inputmode="numeric">
         <label>Tax Identification Number (TIN)</label>
-        <input type="number" id="tinNumber">
+        <input type="text" id="tinNumber" inputmode="numeric">
 
         <label>Company President / CEO *</label>
         <input type="text" id="owner">
@@ -318,7 +318,7 @@
         <input type="text" id="contactPosition">
 
         <label>Contact Number *</label>
-        <input type="number" id="contactNumber">
+        <input type="text" id="contactNumber" inputmode="numeric">
 
         <label>Email Address *</label>
         <input type="email" id="contactEmail">
@@ -340,7 +340,7 @@
         <input type="text" id="bankName">
 
         <label>Account Number</label>
-        <input type="number" id="accountNumber">
+        <input type="text" id="accountNumber" inputmode="numeric">
 
         <label>Account Name</label>
         <input type="text" id="accountName">
@@ -376,6 +376,7 @@
         <input type="file"
                id="dtiSec"
                accept=".pdf,.jpg,.jpeg,.png,.webp">
+               <div id="dtiSecPreview" class="file-preview"></div>
 
         <label>
             BIR Form 2303
@@ -383,41 +384,47 @@
         <input type="file"
                id="bir2303"
                accept=".pdf,.jpg,.jpeg,.png,.webp">
+               <div id="bir2303Preview" class="file-preview"></div>
 
         <label>
             Company Profile
         </label>
         <input type="file"
                id="companyProfile"
-               accept=".pdf,.jpg,.jpeg,.png,.webp">
+               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
+               <div id="companyProfilePreview" class="file-preview"></div>
 
         <label>
             Sample Official Receipt / Sales Invoice
         </label>
         <input type="file"
                id="salesInvoice"
-               accept=".pdf,.jpg,.jpeg,.png,.webp">
+               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
+               <div id="salesInvoicePreview" class="file-preview"></div>
 
         <label>
             Government Issued ID (For Farmers)
         </label>
         <input type="file"
                id="govId"
-               accept=".pdf,.jpg,.jpeg,.png,.webp">
+               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
+               <div id="govIdPreview" class="file-preview"></div>
 
         <label>
             Certificate of Tax Exemption (If Applicable)
         </label>
         <input type="file"
                id="taxExemption"
-               accept=".pdf,.jpg,.jpeg,.png,.webp">
+               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
+               <div id="taxExemptionPreview" class="file-preview"></div>
 
         <label>
             Economic Zone Registration (If Applicable)
         </label>
         <input type="file"
                id="ecoZone"
-               accept=".pdf,.jpg,.jpeg,.png,.webp">
+               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
+               <div id="ecoZonePreview" class="file-preview"></div>
 
         <label>
             Certification Copy
@@ -425,7 +432,8 @@
         </label>
         <input type="file"
                id="certificationCopy"
-               accept=".pdf,.jpg,.jpeg,.png,.webp">
+               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
+               <div id="certificationCopyPreview" class="file-preview"></div>
 
         <label>
             Other Supporting Documents
@@ -433,7 +441,8 @@
         <input type="file"
                id="otherDocuments"
                multiple
-               accept=".pdf,.jpg,.jpeg,.png,.webp">
+               accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
+               <div id="otherDocumentsPreview" class="file-preview"></div>
 
     </div>
 

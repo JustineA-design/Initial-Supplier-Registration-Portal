@@ -460,3 +460,12 @@ input[type="file"] {
 .modal .button-group button {
     min-width: 140px;
 }
+.file-preview {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #444;
+}
+
+.file-preview div {
+    padding: 3px 0;
+}
