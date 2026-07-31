@@ -694,15 +694,7 @@ formData.append(
     }
 
 }
-    console.log(
-    "Trade Name:",
-    document.getElementById("tradeName").value
-);
 
-console.log(
-    "Item Type:",
-    document.getElementById("itemType").value
-);
     fetch("https://default0b363484ddc34839bfd283d88e4707.77.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/1aa1ad5f47d848919557f62179dd2e58/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=D_rKWZSpc6lN9HQQbc-VwFZCAj5VrkK146Vz0GrjdtA", {
         method: "POST",
         body: formData
