@@ -270,10 +270,28 @@
             id="supplierType">
 
         <label>Item Type *</label>
-        <input type="text" id="itemType">
+
+        <div class="item-type-cards">
+
+        <label class="item-card">
+        <input type="checkbox" id="fruits">
+        🍎 Fruits
+        </label>
+
+        <label class="item-card">
+        <input type="checkbox" id="vegetables">
+        🥬 Vegetables
+        </label>
+
+        </div>
 
         <label>Registered Address *</label>
         <textarea id="registeredAddress"></textarea>
+        
+        <label class="same-address"></label>
+            <input type="checkbox" id="sameAddress">
+            Same as Registered Address
+        </label>
 
         <label>Warehouse Address</label>
         <textarea id="warehouseAddress"></textarea>

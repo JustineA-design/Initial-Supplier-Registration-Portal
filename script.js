@@ -408,7 +408,48 @@ document.querySelectorAll(
     });
 
 });
+// ============================
+// SAME AS REGISTERED ADDRESS
+// ============================
 
+const registeredAddress =
+    document.getElementById("registeredAddress");
+
+const warehouseAddress =
+    document.getElementById("warehouseAddress");
+
+const sameAddress =
+    document.getElementById("sameAddress");
+
+sameAddress.addEventListener("change", function () {
+
+    if (this.checked) {
+
+        warehouseAddress.value =
+            registeredAddress.value;
+
+        warehouseAddress.readOnly = true;
+
+    } else {
+
+        warehouseAddress.readOnly = false;
+
+        warehouseAddress.value = "";
+
+    }
+
+});
+
+registeredAddress.addEventListener("input", () => {
+
+    if (sameAddress.checked) {
+
+        warehouseAddress.value =
+            registeredAddress.value;
+
+    }
+
+});
 // ============================
 // FILE PREVIEW
 // ============================
@@ -509,8 +550,20 @@ confirmSubmitBtn.addEventListener("click", () => {
     formData.append("supplierType",
         document.getElementById("supplierType").value);
 
-    formData.append("itemType",
-        document.getElementById("itemType").value);
+    const itemTypes = [];
+
+        if (document.getElementById("fruits").checked) {
+        itemTypes.push("Fruits");
+        }
+
+        if (document.getElementById("vegetables").checked) {
+        itemTypes.push("Vegetables");
+        }
+
+        formData.append(
+        "itemType",
+        itemTypes.join(", ")
+        );
 
     formData.append("registeredAddress",
         document.getElementById("registeredAddress").value);

@@ -469,3 +469,28 @@ input[type="file"] {
 .file-preview div {
     padding: 3px 0;
 }
+.item-type-cards {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.item-card {
+    border: 2px solid #ddd;
+    padding: 15px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    min-width: 180px;
+    font-weight: 600;
+}
+
+.item-card:hover {
+    border-color: #0d3b75;
+}
+.same-address {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+    font-weight: 500;
+}
