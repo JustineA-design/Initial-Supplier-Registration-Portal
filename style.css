@@ -494,3 +494,50 @@ input[type="file"] {
     margin: 10px 0;
     font-weight: 500;
 }
+.suggestions {
+    border: 1px solid #ddd;
+    border-top: none;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #fff;
+    margin-bottom: 10px;
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.suggestion-item:hover {
+    background: #f4f4f4;
+}
+
+.selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.tag {
+    background: #0e4a86;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.tag button {
+    border: none;
+    background: transparent;
+    color: white;
+    margin-left: 8px;
+    cursor: pointer;
+}
+.requirement-note {
+    color: #d9534f;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 600;
+    margin-left: 6px;
+}

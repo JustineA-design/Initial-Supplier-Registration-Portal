@@ -25,6 +25,268 @@ function setStep(currentStep) {
 }
 // Initial State
 setStep(1);
+
+let fruitsList = [];
+let vegetablesList = [];
+
+// FIX: this function was declared TWICE in the file (once here, once again
+// near the bottom). Function declarations hoist, so the second definition
+// was silently overwriting this one and the weaker version (with less
+// logging) was the one actually running. Kept this version, removed the
+// duplicate at the bottom.
+async function loadItems() {
+
+    try {
+
+        const fruitResponse =
+            await fetch("fruits.json");
+
+        fruitsList =
+            await fruitResponse.json();
+
+        const vegetableResponse =
+            await fetch("vegetables.json");
+
+        vegetablesList =
+            await vegetableResponse.json();
+
+        console.log(
+            "Fruits Loaded:",
+            fruitsList.length
+        );
+
+        console.log(
+            "Vegetables Loaded:",
+            vegetablesList.length
+        );
+
+    }
+    catch (error) {
+
+        console.error(
+            "Unable to load item lists",
+            error
+        );
+
+    }
+
+}
+
+loadItems();
+
+// ============================
+// SELECTED ITEMS
+// ============================
+const selectedFruits = [];
+const selectedVegetables = [];
+
+
+const fruitSearch =
+    document.getElementById("fruitSearch");
+
+const fruitSuggestions =
+    document.getElementById("fruitSuggestions");
+
+const selectedFruitsContainer =
+    document.getElementById("selectedFruits");
+
+fruitSearch.addEventListener("input", () => {
+
+    const search =
+        fruitSearch.value
+        .toUpperCase();
+
+    fruitSuggestions.innerHTML = "";
+
+    if (search.length < 2) return;
+
+    fruitsList
+        .filter(item =>
+            item.toUpperCase().includes(search)
+        )
+        .slice(0, 15)
+        .forEach(item => {
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "suggestion-item";
+
+            div.textContent =
+                item;
+
+            div.addEventListener("click", () => {
+
+               if (
+                    !selectedFruits.includes(item)
+            ) {
+
+                    selectedFruits.push(item);
+
+                    selectedFruits.sort();
+
+                    renderFruitTags();
+
+}
+
+                fruitSearch.value = "";
+                fruitSuggestions.innerHTML = "";
+
+            });
+
+            fruitSuggestions.appendChild(div);
+
+        });
+
+});
+function renderFruitTags() {
+
+    selectedFruitsContainer.innerHTML = "";
+
+    selectedFruits.forEach(item => {
+
+        const tag =
+            document.createElement("span");
+
+        tag.className = "tag";
+
+        tag.innerHTML = `
+
+            ${item}
+
+            <button
+            type="button">
+            ×
+            </button>
+
+        `;
+
+        tag
+        .querySelector("button")
+        .addEventListener("click", () => {
+
+            const index =
+                selectedFruits.indexOf(item);
+
+            selectedFruits.splice(index, 1);
+
+            renderFruitTags();
+
+        });
+
+        selectedFruitsContainer
+            .appendChild(tag);
+
+    });
+
+}
+const vegetableSearch =
+    document.getElementById(
+        "vegetableSearch"
+    );
+
+const vegetableSuggestions =
+    document.getElementById(
+        "vegetableSuggestions"
+    );
+
+const selectedVegetablesContainer =
+    document.getElementById(
+        "selectedVegetables"
+    );
+
+vegetableSearch.addEventListener("input", () => {
+
+    const search =
+        vegetableSearch.value
+        .toUpperCase();
+
+    vegetableSuggestions.innerHTML = "";
+
+    if (search.length < 2) return;
+
+    vegetablesList
+        .filter(item =>
+            item.toUpperCase().includes(search)
+        )
+        .slice(0, 15)
+        .forEach(item => {
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "suggestion-item";
+
+            div.textContent =
+                item;
+
+            div.addEventListener("click", () => {
+
+               if (
+                    !selectedVegetables.includes(item)
+                    ) {
+
+                    selectedVegetables.push(item);
+
+                    selectedVegetables.sort();
+
+                    renderVegetableTags();
+
+}
+
+                vegetableSearch.value = "";
+                vegetableSuggestions.innerHTML = "";
+
+            });
+
+            vegetableSuggestions.appendChild(div);
+
+        });
+
+});
+function renderVegetableTags() {
+
+    selectedVegetablesContainer.innerHTML = "";
+
+    selectedVegetables.forEach(item => {
+
+        const tag =
+            document.createElement("span");
+
+        tag.className = "tag";
+
+        tag.innerHTML = `
+
+            ${item}
+
+            <button
+            type="button">
+            ×
+            </button>
+
+        `;
+
+        tag
+        .querySelector("button")
+        .addEventListener("click", () => {
+
+            const index =
+                selectedVegetables.indexOf(item);
+
+            selectedVegetables.splice(index, 1);
+
+            renderVegetableTags();
+
+        });
+
+        selectedVegetablesContainer
+            .appendChild(tag);
+
+    });
+
+}
 // ============================
 // PAGE REFERENCES
 // ============================
@@ -165,6 +427,63 @@ function clearBusinessAnswers() {
 }
 
 // ============================
+// REQUIRED-DOCUMENT INDICATORS
+// FIX: this was previously declared as a function *nested inside* a
+// broken if-block inside the uploadBtn handler, after an unreachable
+// `return;` — so it never ran. Moved to top level as a standalone
+// function so it can be called wherever supplierType becomes known.
+// ============================
+
+function updateRequiredIndicators() {
+
+    document
+        .querySelectorAll(".requirement-note")
+        .forEach(item =>
+            item.classList.add("hidden")
+        );
+
+    const supplierType =
+        document.getElementById("supplierType")
+        .value
+        .toLowerCase();
+
+    if (supplierType === "farmer") {
+
+        document
+            .getElementById("govIdRequired")
+            ?.classList.remove("hidden");
+
+    }
+    else if (supplierType === "trader") {
+
+        document
+            .getElementById("birTraderRequired")
+            ?.classList.remove("hidden");
+
+        document
+            .getElementById("salesTraderRequired")
+            ?.classList.remove("hidden");
+
+    }
+    else if (supplierType === "farmer-trader") {
+
+        document
+            .getElementById("farmerTraderGovIdRequired")
+            ?.classList.remove("hidden");
+
+        document
+            .getElementById("birFarmerTraderRequired")
+            ?.classList.remove("hidden");
+
+        document
+            .getElementById("salesFarmerTraderRequired")
+            ?.classList.remove("hidden");
+
+    }
+
+}
+
+// ============================
 // ASSESSMENT -> SUPPLIER INFO
 // ============================
 
@@ -181,28 +500,32 @@ nextBtn.addEventListener("click", () => {
     }
 
     // Auto-fill Supplier Type
-  const supplierTypeField =
-    document.getElementById("supplierType");
+    const supplierTypeField =
+        document.getElementById("supplierType");
 
-const supplierType =
-    determineSupplierType();
+    const supplierType =
+        determineSupplierType();
 
-if (supplierType === "Supplier") {
+    if (supplierType === "Supplier") {
 
-    supplierTypeField.value = "";
+        supplierTypeField.value = "";
 
-    supplierTypeField.readOnly = false;
+        supplierTypeField.readOnly = false;
 
-    supplierTypeField.placeholder =
-        "Please specify your supplier role";
+        supplierTypeField.placeholder =
+            "Please specify your supplier role";
 
-} else {
+    } else {
 
-    supplierTypeField.value = supplierType;
+        supplierTypeField.value = supplierType;
 
-    supplierTypeField.readOnly = true;
+        supplierTypeField.readOnly = true;
 
-}
+    }
+
+    // FIX: show/hide the correct required-document notes now that
+    // supplierType is known.
+    updateRequiredIndicators();
 
     setStep(3);
 
@@ -215,6 +538,12 @@ if (supplierType === "Supplier") {
     });
 
 });
+
+// FIX: when supplierType is "Supplier", the field is user-editable —
+// keep the required-document notes in sync as the user types.
+document
+    .getElementById("supplierType")
+    .addEventListener("input", updateRequiredIndicators);
 
 // ============================
 // SUPPLIER INFO -> ASSESSMENT
@@ -254,10 +583,60 @@ uploadBtn.addEventListener("click", () => {
     const accountNumber =
         document.getElementById("accountNumber");
 
+    const registeredAddress =
+        document.getElementById("registeredAddress");
+
+    const bankName =
+        document.getElementById("bankName");
+
+    const accountName =
+        document.getElementById("accountName");
+
+
     if (!businessName.value.trim()) {
 
         alert("Business Name is required.");
         businessName.focus();
+        return;
+
+    }
+
+    if (!registeredAddress.value.trim()) {
+
+        alert("Registered Address is required.");
+        registeredAddress.focus();
+        return;
+
+    }
+
+    if (!tinNumber.value.trim()) {
+
+        alert("TIN Number is required.");
+        tinNumber.focus();
+        return;
+
+    }
+
+    if (!bankName.value.trim()) {
+
+        alert("Bank Name is required.");
+        bankName.focus();
+        return;
+
+    }
+
+    if (!accountName.value.trim()) {
+
+        alert("Account Name is required.");
+        accountName.focus();
+        return;
+
+    }
+
+    if (!accountNumber.value.trim()) {
+
+        alert("Account Number is required.");
+        accountNumber.focus();
         return;
 
     }
@@ -306,6 +685,28 @@ uploadBtn.addEventListener("click", () => {
 
     }
 
+    // FIX: these were previously unreachable — nested after a `return;`
+    // inside the block above. Pulled out as proper sibling checks.
+    if (
+        fruits.checked &&
+        selectedFruits.length === 0
+    ) {
+
+        alert("Please select at least one fruit.");
+        return;
+
+    }
+
+    if (
+        vegetables.checked &&
+        selectedVegetables.length === 0
+    ) {
+
+        alert("Please select at least one vegetable.");
+        return;
+
+    }
+
     setStep(4);
 
     supplierInfoPage.classList.add("hidden");
@@ -336,10 +737,76 @@ uploadBackBtn.addEventListener("click", () => {
 });
 
 // ============================
+// ITEM TYPE (Fruits / Vegetables) TOGGLE
+// ============================
+
+const fruits =
+    document.getElementById("fruits");
+
+const vegetables =
+    document.getElementById("vegetables");
+
+const fruitSection =
+    document.getElementById("fruitSection");
+
+const vegetableSection =
+    document.getElementById("vegetableSection");
+
+function toggleItemSection() {
+
+    if (fruits.checked) {
+
+        fruitSection.classList.remove("hidden");
+
+    } else {
+
+        fruitSection.classList.add("hidden");
+
+        selectedFruits.length = 0;
+
+        if (typeof renderFruitTags === "function") {
+            renderFruitTags();
+        }
+        fruitSearch.value = "";
+        fruitSuggestions.innerHTML = "";
+
+    }
+
+    if (vegetables.checked) {
+
+        vegetableSection.classList.remove("hidden");
+
+    } else {
+
+        vegetableSection.classList.add("hidden");
+
+        selectedVegetables.length = 0;
+
+        if (typeof renderVegetableTags === "function") {
+            renderVegetableTags();
+        }
+
+        // FIX: this was clearing fruitSearch / fruitSuggestions instead
+        // of the vegetable equivalents (copy-paste from the block above).
+        vegetableSearch.value = "";
+        vegetableSuggestions.innerHTML = "";
+
+    }
+
+}
+
+fruits.addEventListener("change", toggleItemSection);
+vegetables.addEventListener("change", toggleItemSection);
+
+// ============================
 // SUBMIT
 // ============================
 
 submitBtn.addEventListener("click", () => {
+
+    if (!validateRequiredUploads()) {
+        return;
+    }
 
     confirmModal.classList.remove("hidden");
 
@@ -347,7 +814,7 @@ submitBtn.addEventListener("click", () => {
 
 
 // ============================
-// FUTURE: AUTO CLASSIFICATION
+// AUTO CLASSIFICATION
 // ============================
 
 function determineSupplierType() {
@@ -394,7 +861,117 @@ function determineSupplierType() {
 }
 
 // ============================
-// NUMBER FORMAT 
+// REQUIRED UPLOAD VALIDATION
+// ============================
+
+function validateRequiredUploads() {
+
+    const supplierType =
+        document.getElementById("supplierType")
+        .value
+        .toLowerCase();
+
+    const govId =
+        document.getElementById("govId");
+
+    const bir2303 =
+        document.getElementById("bir2303");
+
+    const salesInvoice =
+        document.getElementById("salesInvoice");
+
+    const accountNumber =
+        document.getElementById("accountNumber");
+
+    if (supplierType === "farmer") {
+
+        if (!govId.files.length) {
+
+            alert("Government ID is required for Farmers.");
+            return false;
+
+        }
+
+        if (!accountNumber.value.trim()) {
+
+            alert("Bank Account is required for Farmers.");
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+    if (supplierType === "trader") {
+
+        if (!bir2303.files.length) {
+
+            alert("BIR 2303 is required for Traders.");
+            return false;
+
+        }
+
+        if (!salesInvoice.files.length) {
+
+            alert("Sales Invoice is required for Traders.");
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+    if (supplierType === "farmer-trader") {
+
+        if (!govId.files.length) {
+
+            alert("Government ID is required.");
+            return false;
+
+        }
+
+        if (!bir2303.files.length) {
+
+            alert("BIR 2303 is required.");
+            return false;
+
+        }
+
+        if (!salesInvoice.files.length) {
+
+            alert("Sales Invoice is required.");
+            return false;
+
+        }
+
+        if (!accountNumber.value.trim()) {
+
+            alert("Bank Account is required.");
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+    // supplierType is not farmer / trader / farmer-trader
+    if (!accountNumber.value.trim()) {
+
+        alert("Bank Account is required.");
+        accountNumber.focus();
+        return false;
+
+    }
+
+    return true;
+
+}
+
+// ============================
+// NUMBER FORMAT
 // ============================
 
 document.querySelectorAll(
@@ -497,7 +1074,7 @@ registeredAddress.addEventListener("input", () => {
 });
 
 // ============================
-// MODAL: 
+// MODAL:
 // ============================
 const confirmModal =
     document.getElementById("confirmModal");
@@ -531,8 +1108,6 @@ cancelSubmitBtn.addEventListener("click", () => {
 
 // Confirm Submission
 
-// Confirm Submission
-
 confirmSubmitBtn.addEventListener("click", () => {
 
     confirmModal.classList.add("hidden");
@@ -552,18 +1127,28 @@ confirmSubmitBtn.addEventListener("click", () => {
 
     const itemTypes = [];
 
-        if (document.getElementById("fruits").checked) {
+    if (document.getElementById("fruits").checked) {
         itemTypes.push("Fruits");
-        }
+    }
 
-        if (document.getElementById("vegetables").checked) {
+    if (document.getElementById("vegetables").checked) {
         itemTypes.push("Vegetables");
-        }
+    }
 
-        formData.append(
+    formData.append(
         "itemType",
         itemTypes.join(", ")
-        );
+    );
+
+    formData.append(
+        "fruitsSupplied",
+        selectedFruits.join(", ")
+    );
+
+    formData.append(
+        "vegetablesSupplied",
+        selectedVegetables.join(", ")
+    );
 
     formData.append("registeredAddress",
         document.getElementById("registeredAddress").value);
@@ -609,34 +1194,34 @@ confirmSubmitBtn.addEventListener("click", () => {
 
     const certifications = [];
 
-if (document.getElementById("cgmp").checked) {
-    certifications.push("cGMP");
-}
+    if (document.getElementById("cgmp").checked) {
+        certifications.push("cGMP");
+    }
 
-if (document.getElementById("haccp").checked) {
-    certifications.push("HACCP");
-}
+    if (document.getElementById("haccp").checked) {
+        certifications.push("HACCP");
+    }
 
-if (document.getElementById("iso").checked) {
-    certifications.push("ISO");
-}
+    if (document.getElementById("iso").checked) {
+        certifications.push("ISO");
+    }
 
-if (document.getElementById("fssc").checked) {
-    certifications.push("FSSC");
-}
+    if (document.getElementById("fssc").checked) {
+        certifications.push("FSSC");
+    }
 
-if (document.getElementById("gap").checked) {
-    certifications.push("GAP");
-}
+    if (document.getElementById("gap").checked) {
+        certifications.push("GAP");
+    }
 
-if (document.getElementById("othersCert").checked) {
-    certifications.push("Others");
-}
+    if (document.getElementById("othersCert").checked) {
+        certifications.push("Others");
+    }
 
-formData.append(
-    "certifications",
-    certifications.join(", ")
-);
+    formData.append(
+        "certifications",
+        certifications.join(", ")
+    );
 
     // FILES
 
@@ -679,21 +1264,22 @@ formData.append(
         formData.append("certificationCopy",
             document.getElementById("certificationCopy").files[0]);
     }
+
     if (document.getElementById("otherDocuments").files.length > 0) {
 
-    const otherFiles =
-        document.getElementById("otherDocuments").files;
+        const otherFiles =
+            document.getElementById("otherDocuments").files;
 
-    for (let i = 0; i < otherFiles.length; i++) {
+        for (let i = 0; i < otherFiles.length; i++) {
 
-        formData.append(
-            "otherDocuments",
-            otherFiles[i]
-        );
+            formData.append(
+                "otherDocuments",
+                otherFiles[i]
+            );
+
+        }
 
     }
-
-}
 
     fetch("https://default0b363484ddc34839bfd283d88e4707.77.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/1aa1ad5f47d848919557f62179dd2e58/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=D_rKWZSpc6lN9HQQbc-VwFZCAj5VrkK146Vz0GrjdtA", {
         method: "POST",
@@ -741,4 +1327,3 @@ closeSuccessBtn.addEventListener("click", () => {
     `;
 
 });
-

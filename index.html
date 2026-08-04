@@ -51,7 +51,7 @@
         <!-- Welcome Page -->
         <div id="welcomePage" class="card">
 
-            <img src="assets\DFLogo-HiRes.png">
+            <img src="assets/DFLogo-HiRes.png">
 
             <h1>Welcome to Dizon Farms Supplier Registration</h1>
 
@@ -281,14 +281,69 @@
         <label class="item-card">
         <input type="checkbox" id="vegetables">
         🥬 Vegetables
-        </label>
 
+        </label>
         </div>
+        
+        <!-- ========================= -->
+<!-- FRUITS -->
+<!-- ========================= -->
+
+<div id="fruitSection" class="hidden">
+
+    <label>Fruits Supplied *</label>
+
+    <input
+        type="text"
+        id="fruitSearch"
+        placeholder="Search and select fruits..."
+        autocomplete="off">
+
+    <div
+        id="fruitSuggestions"
+        class="suggestions">
+    </div>
+
+    <div
+        id="selectedFruits"
+        class="selected-tags">
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- VEGETABLES -->
+<!-- ========================= -->
+
+<div id="vegetableSection" class="hidden">
+
+    <label>Vegetables Supplied *</label>
+
+    <input
+        type="text"
+        id="vegetableSearch"
+        placeholder="Search and select vegetables..."
+        autocomplete="off">
+
+    <div
+        id="vegetableSuggestions"
+        class="suggestions">
+    </div>
+
+    <div
+        id="selectedVegetables"
+        class="selected-tags">
+    </div>
+
+</div>
 
         <label>Registered Address *</label>
         <textarea id="registeredAddress"></textarea>
-        
-        <label class="same-address"></label>
+
+        <!-- FIX: checkbox and text were previously outside the <label>,
+             so clicking "Same as Registered Address" did not toggle the
+             checkbox. Now everything is wrapped inside one label. -->
+        <label class="same-address">
             <input type="checkbox" id="sameAddress">
             Same as Registered Address
         </label>
@@ -305,6 +360,7 @@
         <input type="text" id="owner">
 
     </div>
+
 
     <!-- Certifications -->
     <div class="form-section">
@@ -360,13 +416,13 @@
         <label>Credit Limit</label>
         <input type="text" id="creditLimit">
 
-        <label>Bank Name</label>
+        <label>Bank Name *</label>
         <input type="text" id="bankName">
 
-        <label>Account Number</label>
+        <label>Account Number *</label>
         <input type="text" id="accountNumber" inputmode="numeric">
 
-        <label>Account Name</label>
+        <label>Account Name *</label>
         <input type="text" id="accountName">
 
     </div>
@@ -404,7 +460,13 @@
 
         <label>
             BIR Form 2303
+        <span id="birTraderRequired"
+            class="requirement-note hidden">
+            ✅ Required for Trader / Farmer-Trader 
+        </span>
+
         </label>
+
         <input type="file"
                id="bir2303"
                accept=".pdf,.jpg,.jpeg,.png,.webp">
@@ -420,15 +482,26 @@
 
         <label>
             Sample Official Receipt / Sales Invoice
-        </label>
+
+            <span id="salesTraderRequired"
+            class="requirement-note hidden">
+                ✅ Required for Trader / Farmer-Trader   
+            </span>
+            </label>
+
         <input type="file"
                id="salesInvoice"
                accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
                <div id="salesInvoicePreview" class="file-preview"></div>
 
         <label>
-            Government Issued ID (For Farmers)
+            Government Issued ID
+            <span id="govIdRequired"
+            class="requirement-note hidden">
+            ✅ Required for Farmer / Farmer-Trader
+            </span>
         </label>
+
         <input type="file"
                id="govId"
                accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp">
